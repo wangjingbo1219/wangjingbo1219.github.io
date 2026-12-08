@@ -21,26 +21,6 @@
     }
   }
 
-  // --- Lecture carousel: swipe / scroll natively, arrows and dots follow ---
-  const track = document.querySelector('.lecture-track');
-  if (track) {
-    const arrows = document.querySelectorAll('.lecture-arrow');
-    const dots = document.querySelectorAll('.lecture-dots i');
-    const cards = Array.from(track.children);
-    const show = (at) => {
-      dots.forEach((d, i) => d.classList.toggle('on', i === at));
-      arrows.forEach((b) => { b.disabled = +b.dataset.dir < 0 ? at <= 0 : at >= cards.length - 1; });
-    };
-    arrows.forEach((b) => b.addEventListener('click', () => {
-      track.scrollBy({ left: +b.dataset.dir * track.clientWidth, behavior: 'smooth' });
-    }));
-    const seen = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) show(cards.indexOf(e.target)); });
-    }, { root: track, threshold: 0.6 });
-    cards.forEach((c) => seen.observe(c));
-    show(0);
-  }
-
   // --- Active nav highlighting on scroll ---
   const navLinks = document.querySelectorAll('nav a[href^="#"]');
   const sections = document.querySelectorAll('section[id]');
