@@ -408,6 +408,7 @@ section h2 {
   text-decoration:none;
   transition:border-color .2s ease;
 }
+.lecture-card + .lecture-card { margin-top:1rem; }
 .lecture-card:hover { border-color:var(--muted); }
 .lecture-card:focus-visible { outline:2px solid var(--text); outline-offset:5px; }
 .lecture-card .section-kicker { color:var(--muted); }

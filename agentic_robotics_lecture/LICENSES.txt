@@ -1,0 +1,5 @@
+Fonts in this folder
+  Lato (assets/fonts_open/, and cut-down copies in assets/pub/ named "Deck Sans"): SIL Open Font License 1.1, see assets/fonts_open/LICENSE-Lato.txt
+  DejaVu Sans Mono (assets/fonts/, and cut-down copies in assets/pub/): see assets/fonts/LICENSE-DejaVu.txt
+  KaTeX fonts (assets/katex/fonts/): SIL Open Font License 1.1 (KaTeX, https://katex.org)
+Clips and figures are excerpts of the cited works, shown with their source on each slide; they remain the property of their authors.
