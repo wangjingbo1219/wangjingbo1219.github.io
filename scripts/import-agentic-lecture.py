@@ -1,6 +1,9 @@
-"""Import an exported agentic_robotics_lecture/ package and tune how it loads.
+"""Import a robotics lecture export and tune how it loads.
 
     python3 scripts/import-agentic-lecture.py /path/to/agentic_robotics_lecture
+    python3 scripts/import-agentic-lecture.py --rsi /path/to/robot_simulation_rsi_lecture
+
+For RSI, export the public slides.pdf separately from the resulting ?print page.
 
 The export already fetches media slide by slide. This adds what it lacks:
   * clips of slides left behind give their decoder and buffer back (217 clips otherwise pile up),
@@ -8,22 +11,57 @@ The export already fetches media slide by slide. This adds what it lacks:
   * the title slide can paint while the deck is downloading.
 """
 from pathlib import Path
+import argparse
+import hashlib
 import json
 import re
 import shutil
-import sys
 from lecture_start import prepare_start, player, write_bundle
 
-src = Path(sys.argv[1]).resolve()
-dst = Path(__file__).resolve().parents[1] / "agentic_robotics_lecture"
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--rsi", action="store_true")
+parser.add_argument("source", type=Path)
+args = parser.parse_args()
+src = args.source.resolve()
+root = Path(__file__).resolve().parents[1]
+dst = root / ("robot_simulation_rsi_lecture" if args.rsi else "agentic_robotics_lecture")
+assert src != dst and dst not in src.parents
 assert (src / "index.html").exists(), f"No index.html in {src}"
+assert ("Robot Simulation RSI" in (src / "index.html").read_text()) == args.rsi
+ignore = None
+if args.rsi:
+    # The lecturer export contains non-public notes, fonts and a PDF using those fonts.
+    ignore = shutil.ignore_patterns("notes-*.js", "README.txt", "slides.pdf", "f-*.woff2")
 if dst.exists():
     shutil.rmtree(dst)
-shutil.copytree(src, dst)
+shutil.copytree(src, dst, ignore=ignore)
 for p in dst.rglob("*"):
     p.chmod(0o755 if p.is_dir() else 0o644)
 
 pub = dst / "assets/pub"
+page = dst / "index.html"
+if args.rsi:
+    # Reuse the public deck's metric-adjusted Lato faces. Keep the export's mono fonts.
+    public = root / "agentic_robotics_lecture/assets"
+    shutil.copytree(public / "fonts_open", dst / "assets/fonts_open")
+    def split_fonts(css):
+        offset = css.index("@font-face { font-family: 'Deck Mono'")
+        return css[:offset], css[offset:]
+    faces, _ = split_fonts(next((public / "pub").glob("deck-*.css")).read_text())
+    original_css, = pub.glob("deck-*.css")
+    _, remaining = split_fonts(original_css.read_text())
+    for folder, block in ((public / "pub", faces), (src / "assets/pub", remaining)):
+        for font in re.findall(r"url\('(f-[^']+\.woff2)'\)", block):
+            shutil.copyfile(folder / font, pub / font)
+    css = faces + remaining
+    css_name = "deck-" + hashlib.sha256(css.encode()).hexdigest()[:12] + ".css"
+    (pub / css_name).write_text(css)
+    html = page.read_text().replace(original_css.name, css_name)
+    original_css.unlink()
+    html = re.sub(r' data-notes="[^"]+"', '', html)
+    html = re.sub(r'<aside class="notes">.*?</aside>', '', html, flags=re.S)
+    page.write_text(html)
+
 (old,) = pub.glob("deck-*.js")
 bundle = old.read_text()
 
@@ -98,9 +136,15 @@ assert sep, "Unexpected agentic bundle wrapper"
 files = json.loads("[" + payload[:payload.rindex("]);") + 1])
 assert files[-1][0] == "assets/deck.js"
 engine = files.pop()[1]
+if args.rsi:
+    # Remove the presenter-only controls and notes loader from the public player.
+    engine = engine[:engine.index("  // ---------- speaker notes")] + engine[engine.index("  function go(i, s)"):]
+    engine = engine.replace("    syncNotes(S);", "").replace("black, notes, ctl", "black, ctl")
+    engine = engine.replace('<button data-a="notes" title="Speaker notes (N)">N</button>', '')
+    engine = re.sub(r"^ +(?:var notes =|notes\.innerHTML|notesBody =|setInterval\(tickTimer|if \(params\.has\('notes'\)|else if \(a === 'notes'|else if \(k === '[nt]'|'<tr><td>N</td>).*\n", "", engine, flags=re.M)
 early, later = [], []
 for path, code in files:
-    target = early if path == "assets/anim.js" or path.startswith("assets/anim/hw-intro-") else later
+    target = early if path == "assets/anim.js" or path.startswith(("assets/anim/hw-intro-", "assets/katex/")) else later
     target.append((path, code))
 
 
@@ -112,7 +156,6 @@ name = write_bundle(pub, "deck-", player(pack(early), engine))
 figures = write_bundle(pub, "figures-", pack(later))
 
 # 3. index.html: new bundle name, fonts of the title slide preloaded
-page = dst / "index.html"
 html = page.read_text().replace(old.name, name)
 css = next(pub.glob("deck-*.css")).read_text()
 fonts = []

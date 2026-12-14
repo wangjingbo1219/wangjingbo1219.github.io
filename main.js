@@ -1,5 +1,5 @@
 (() => {
-  // Native lazy loading can fetch both covers several screens ahead on phones.
+  // Native lazy loading can fetch covers several screens ahead on phones.
   const lecture = document.querySelector('#lecture');
   if (lecture) {
     const loadCovers = () => {
@@ -23,7 +23,7 @@
   const connection = navigator.connection;
   if (!connection || (!connection.saveData && !/2g|3g/.test(connection.effectiveType))) {
     const prefetched = new Set();
-    document.querySelectorAll('#lecture a[href]').forEach(link => {
+    document.querySelectorAll('#lecture a[href$="/"]').forEach(link => {
       let timer;
       const prefetch = () => {
         if (document.hidden || prefetched.has(link.href)) return;

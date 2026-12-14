@@ -520,6 +520,10 @@ section h2 {
 .topic-items::-webkit-scrollbar-track { background:transparent; }
 .topic-items::-webkit-scrollbar-thumb { background:var(--border-strong); border-radius:999px; }
 
+@media (min-width: 1024px) {
+  #lecture .topic-items { grid-auto-columns:calc((100% - 1.8rem) / 3); }
+}
+
 .topic-item {
   display:flex;
   flex-direction:column;
