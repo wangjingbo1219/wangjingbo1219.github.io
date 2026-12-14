@@ -4,14 +4,12 @@
   <meta charset="UTF-8" data-page-node-id="99vpQirWXchrBdD4it8g4u" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="vByFKYgfE2Zwuiq37qVtjo" />
   <meta name="color-scheme" content="dark light" data-page-node-id="rxCiorVf1zRFf33qo7EjSj" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; media-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'self'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" data-page-node-id="ZEsVW4bpMzDwRcv5FJbxvq" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'self'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" data-page-node-id="ZEsVW4bpMzDwRcv5FJbxvq" />
   <meta name="referrer" content="strict-origin-when-cross-origin" data-page-node-id="ASfAJnQRUbmMzfSKr1sLRA" />
   <title>Jingbo Wang (王靖博) | Embodied AI & Humanoid Robotics</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" data-page-node-id="KaCTePQweMoSoXHb0m9H5C" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-page-node-id="5zXVlW2ZYq49kSL4rqHaTB" />
+  <link rel="preload" as="font" href="fonts/inter.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="image" href="images/profile.webp" fetchpriority="high" data-page-node-id="EE0zRkPgtc7AuDZWAvzT5g" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" data-page-node-id="Tegcsrg4qNNKmkcoeTSavj" />
   <meta name="description" content="Jingbo Wang is a Senior Research Scientist at NVIDIA GEAR LAB working on embodied intelligence, humanoid robotics, and physics-based simulation. PhD from CUHK." data-page-node-id="LX1p9q81Ks2GUUROgUlQfH" />
   <meta name="keywords" content="Jingbo Wang, 王靖博, embodied AI, humanoid robotics, character animation, physics simulation, sim-to-real, reinforcement learning" data-page-node-id="lhnGaZRt768IZ5VQGBS0L5" />
   <meta name="author" content="Jingbo Wang" data-page-node-id="1JGTNIqsvF66eSbZTXULGf" />
@@ -32,7 +30,12 @@
 
   <link rel="stylesheet" href="styles.css" data-page-node-id="fSkeO950pila0HHwnYIq6o" />
   <link rel="icon" type="image/webp" href="images/profile.webp" data-page-node-id="4u05NRSdymBl3M47nCRQl9" />
+  <noscript><style>
+    section.reveal, .topic-item { opacity: 1; transform: none; }
+    #lecture img[data-src] { display: none; }
+  </style></noscript>
   <script src="security.js" defer></script>
+  <script src="main.js" defer></script>
 </head>
 
 <body data-page-node-id="SsYsXIP7BNCfCC4SsMwrto">
@@ -120,7 +123,7 @@
       <span class="section-kicker">Teaching</span>
       <div>
         <h2>Lectures</h2>
-        <p>Slide decks with clips and animated figures; open one and use the arrow keys.</p>
+        <p>Swipe or use the arrow keys to explore the slides, clips and animated figures.</p>
       </div>
     </div>
 
@@ -128,7 +131,10 @@
       <article class="topic-card">
         <div class="topic-items">
           <article class="topic-item">
-            <a href="physics_animation_lecture/"><img src="images/lecture_physics.jpg" class="topic-thumb" width="960" height="540" loading="lazy" decoding="async" alt="Title slide of the Physics-Based Humanoid Animation lecture" /></a>
+            <a href="physics_animation_lecture/">
+              <img data-src="images/lecture_physics.jpg" class="topic-thumb" width="960" height="540" decoding="async" alt="Title slide of the Physics-Based Humanoid Animation lecture" />
+              <noscript><img src="images/lecture_physics.jpg" class="topic-thumb" width="960" height="540" loading="lazy" decoding="async" alt="Title slide of the Physics-Based Humanoid Animation lecture" /></noscript>
+            </a>
             <div>
               <div class="paper-title">Physics-Based Humanoid Animation <span class="badge">Lecture</span></div>
               <div class="paper-meta">A short lecture about physics animation</div>
@@ -138,7 +144,10 @@
             </div>
           </article>
           <article class="topic-item">
-            <a href="agentic_robotics_lecture/"><img src="images/lecture_agentic.jpg" class="topic-thumb" width="960" height="540" loading="lazy" decoding="async" alt="Title slide of the Agentic Robotics lecture" /></a>
+            <a href="agentic_robotics_lecture/">
+              <img data-src="images/lecture_agentic.jpg" class="topic-thumb" width="960" height="540" decoding="async" alt="Title slide of the Agentic Robotics lecture" />
+              <noscript><img src="images/lecture_agentic.jpg" class="topic-thumb" width="960" height="540" loading="lazy" decoding="async" alt="Title slide of the Agentic Robotics lecture" /></noscript>
+            </a>
             <div>
               <div class="paper-title">Agentic Robotics <span class="badge">Lecture</span></div>
               <div class="paper-meta">The research lineage of agentic robotics, 2022&ndash;2026</div>
@@ -525,8 +534,6 @@
     </div>
   </div>
 </section>
-
-<script src="main.js" defer></script>
 
 <footer data-page-node-id="05ktcdOHBvyR8WL5lVgMgH">
   <a href="#" class="back-to-top" aria-label="Back to top" data-page-node-id="SU4Jre7vFYBOiWbdKheZfS">Back to top</a>

@@ -2,6 +2,19 @@
    xAI-style minimal redesign — pure black, monochrome, no glass
    ============================================================ */
 
+@font-face {
+  font-family:Inter;
+  src:url('fonts/inter.woff2') format('woff2');
+  font-weight:100 900;
+  font-display:swap;
+}
+@font-face {
+  font-family:'JetBrains Mono';
+  src:url('fonts/jetbrains-mono.woff2') format('woff2');
+  font-weight:100 800;
+  font-display:swap;
+}
+
 :root {
   --font-sans:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
   --font-mono:'JetBrains Mono','SF Mono',monospace;
@@ -754,6 +767,8 @@ footer .back-to-top:hover { color:var(--text); }
   nav { overflow-x:auto; }
   nav a:not(.nav-brand) { flex:0 0 auto; padding:.4rem .55rem; font-size:.76rem; }
   nav a[data-idx]::before { display:none; }
+  /* Let native lazy loading and content-visibility handle offscreen cards. */
+  section.reveal, .topic-item { opacity:1; transform:none; transition:none; }
 }
 
 /* ---------------- Reduced motion ---------------- */

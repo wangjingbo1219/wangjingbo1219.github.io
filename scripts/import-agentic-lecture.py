@@ -4,15 +4,15 @@
 
 The export already fetches media slide by slide. This adds what it lacks:
   * clips of slides left behind give their decoder and buffer back (217 clips otherwise pile up),
-  * with Data Saver on, the next slide's clips are not fetched ahead,
-  * the fonts of the first slide are preloaded instead of waiting for the stylesheet.
+  * slow connections and Data Saver skip speculative media downloads,
+  * the title slide can paint while the deck is downloading.
 """
 from pathlib import Path
-import hashlib
 import json
 import re
 import shutil
 import sys
+from lecture_start import prepare_start, player, write_bundle
 
 src = Path(sys.argv[1]).resolve()
 dst = Path(__file__).resolve().parents[1] / "agentic_robotics_lecture"
@@ -53,7 +53,6 @@ bundle = patch(bundle, "  if (EAGER) warmAll();\n", """\
       v.preload = 'none'; v.setAttribute('src', v.getAttribute('data-src')); v.removeAttribute('data-src');
     });
   }
-  var SAVE = !!(navigator.connection && navigator.connection.saveData);
 """)
 bundle = patch(bundle, "    if (!s) return;                                      // waiting:",
                "    if (!s) return; s._hot = true;                       // waiting:", after=False)
@@ -63,19 +62,61 @@ bundle = patch(bundle, "    var limit = step > 0 ? st.keys[step - 1] : -Infinity
     near.forEach(restore);
 """)
 bundle = patch(bundle, "        var p = v.play(); if (p && p.catch)", "        v._live = true; var p = v.play(); if (p && p.catch)", after=False)
-# 2. Data Saver: only what the shown slide needs
-bundle = patch(bundle, "      buffer(slides[at], true);", "\n      if (SAVE) return;")
+# 2. Keep nearby slides measurable for animated figures. On the title slide
+# let the current video start before requesting anything from the next slide.
+bundle = patch(bundle, "    s._warm = true;", " s.setAttribute('data-warm', '');")
+bundle = patch(bundle, "      if (!v.hasAttribute('poster'))", """\
+      if (v.dataset.src) { v.src = v.dataset.src; v.removeAttribute('data-src'); }
+      if (!v.hasAttribute('poster'))""", after=False)
+bundle = patch(bundle, "if (p && p.catch) p.catch(function () {});",
+               "if (p && p.catch) p.catch(function (err) { if (err.name === 'NotAllowedError') v.controls = true; });", after=False)
+bundle = patch(bundle, "    for (j = cur - 1;", """\
+    var currentOnly = !EAGER && (compact || cur === 0);
+    if (currentOnly) { warm(S); near.push(S); }
+    else for (j = cur - 1;""", after=False)
+for direction in ("nx", "pv"):
+    bundle = patch(bundle, f"    if ({direction} >= 0) {{ warm(",
+                   f"    if (!currentOnly && {direction} >= 0) {{ warm(", after=False)
+bundle = patch(bundle, "      if (at !== cur) return;", """
+      if (!EAGER && (compact || document.hidden || Array.prototype.some.call(S.querySelectorAll('video'),
+          function (v) { return v._started && v.readyState < 3; }))) return;""")
+bundle = patch(bundle, "    }, EAGER ? 0 : 400);", "    }, EAGER ? 0 : 1200);", after=False)
+bundle = patch(bundle, "  // ---------- boot ----------", """\
+  document.addEventListener('visibilitychange', function () {
+    if (MODE !== 'main') return;
+    if (document.hidden) {
+      clearTimeout(bufT);
+      slides[cur].querySelectorAll('video').forEach(function (v) { v.pause(); });
+    } else if (!overview) render(false);
+  });
+  // ---------- boot ----------""", after=False)
 
-name = "deck-" + hashlib.sha256(bundle.encode()).hexdigest()[:12] + ".js"
-old.unlink()
-(pub / name).write_text(bundle)
+# Keep the export's per-figure script isolation. Only the introductory
+# animations are needed before the viewer starts advancing through the deck.
+prefix, sep, payload = bundle.partition("})([")
+assert sep, "Unexpected agentic bundle wrapper"
+files = json.loads("[" + payload[:payload.rindex("]);") + 1])
+assert files[-1][0] == "assets/deck.js"
+engine = files.pop()[1]
+early, later = [], []
+for path, code in files:
+    target = early if path == "assets/anim.js" or path.startswith("assets/anim/hw-intro-") else later
+    target.append((path, code))
+
+
+def pack(scripts):
+    return prefix + "})(" + json.dumps(scripts, ensure_ascii=False) + ");\n"
+
+
+name = write_bundle(pub, "deck-", player(pack(early), engine))
+figures = write_bundle(pub, "figures-", pack(later))
 
 # 3. index.html: new bundle name, fonts of the title slide preloaded
 page = dst / "index.html"
 html = page.read_text().replace(old.name, name)
 css = next(pub.glob("deck-*.css")).read_text()
 fonts = []
-for family, weight in (("NVIDIA Sans", "400"), ("NVIDIA Sans", "500"), ("NVIDIA Sans", "700"), ("Deck Mono", "400"), ("Deck Mono", "700")):
+for family, weight in (("NVIDIA Sans", "400"), ("NVIDIA Sans", "500"), ("NVIDIA Sans", "700")):
     m = re.search(r"@font-face\s*\{\s*font-family:\s*'" + family + r"';\s*src:\s*url\('(f-[^']+\.woff2)'\)[^}]*?font-weight:\s*"
                   + weight + r";(?![^}]*font-style)", css)
     assert m, f"No woff2 for {family} {weight}"
@@ -83,5 +124,5 @@ for family, weight in (("NVIDIA Sans", "400"), ("NVIDIA Sans", "500"), ("NVIDIA 
 links = "".join(f'<link rel="preload" as="font" type="font/woff2" href="assets/pub/{f}" crossorigin>\n' for f in fonts)
 marker = '<link rel="stylesheet"'
 assert html.count(marker) == 1 and 'as="font"' not in html
-page.write_text(html.replace(marker, links + marker))
+page.write_text(prepare_start(html.replace(marker, links + marker), 'assets/pub/' + name, 'assets/pub/' + figures))
 print(f"Imported {sum(1 for _ in dst.rglob('*'))} files; bundle assets/pub/{name}; preloaded fonts: {', '.join(fonts)}")

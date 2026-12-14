@@ -1,9 +1,9 @@
 /* Shared layout for the GRAIL oral decks. Themes live in each HTML file. */
-@font-face { font-family: 'NVIDIA Sans'; src: url('fonts/NVIDIASans_Lt.ttf') format('truetype'); font-weight: 300; }
-@font-face { font-family: 'NVIDIA Sans'; src: url('fonts/NVIDIASans_Rg.ttf') format('truetype'); font-weight: 400; }
-@font-face { font-family: 'NVIDIA Sans'; src: url('fonts/NVIDIASans_It.ttf') format('truetype'); font-weight: 400; font-style: italic; }
-@font-face { font-family: 'NVIDIA Sans'; src: url('fonts/NVIDIASans_Md.ttf') format('truetype'); font-weight: 500; }
-@font-face { font-family: 'NVIDIA Sans'; src: url('fonts/NVIDIASans_Bd.ttf') format('truetype'); font-weight: 700; }
+@font-face { font-family: 'NVIDIA Sans'; src: url('fonts/NVIDIASans_Lt.woff2') format('woff2'); font-display: swap; font-weight: 300; }
+@font-face { font-family: 'NVIDIA Sans'; src: url('fonts/NVIDIASans_Rg.woff2') format('woff2'); font-display: swap; font-weight: 400; }
+@font-face { font-family: 'NVIDIA Sans'; src: url('fonts/NVIDIASans_It.woff2') format('woff2'); font-display: swap; font-weight: 400; font-style: italic; }
+@font-face { font-family: 'NVIDIA Sans'; src: url('fonts/NVIDIASans_Md.woff2') format('woff2'); font-display: swap; font-weight: 500; }
+@font-face { font-family: 'NVIDIA Sans'; src: url('fonts/NVIDIASans_Bd.woff2') format('woff2'); font-display: swap; font-weight: 700; }
 
 :root { --nv: #76B900; --nv-bright: #8fd400; --deck-progress: 0; }
 * { box-sizing: border-box; }

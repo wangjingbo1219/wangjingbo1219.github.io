@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <title>Physics-Based Humanoid Animation · Jingbo Wang</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="preload" as="image" href="assets/poster/maskedmimic_hero_castle.jpg" fetchpriority="high">
 <link rel="stylesheet" href="assets/katex/katex.min.css">
 <link rel="stylesheet" href="assets/deck-base.css">
 <link rel="stylesheet" href="assets/theme.css">
@@ -1966,16 +1968,35 @@ html:not(.deck-overview):not(.mode-print) .slide.k-closd.active .dgx .dn.fx:not(
 
 .stat .t small { font: 500 20px/1.2 'NVIDIA Sans', Arial !important; letter-spacing: 0 !important; text-transform: none !important; margin-top: 5px !important; }
 </style>
+<style id="deck-layout">
+html:not(.mode-print, .deck-overview, .deck-frozen) .deck > .slide:not(.active, [data-at-step], [data-warm]) {
+  display: none;
+}
+</style>
+<script defer src="assets/lecture.da26b0d2ad5d.js" data-figures="assets/figures.31e342b059c5.js"></script>
 </head>
 <body>
 <div class="deck">
 
 <!-- 01 · Title -->
 <section class="slide title" data-title="Title">
-<video class="bgv" data-src="assets/video/maskedmimic_hero_castle.mp4" style="transform:translateX(540px);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 340px);mask-image:linear-gradient(90deg,transparent 0,#000 340px)"></video><div class="shade"></div><div class="venue">2016 <span><svg viewBox="0 0 40 24" style="display:inline-block;width:32px;height:19px;vertical-align:-1px;margin:0 4px;overflow:visible"><path d="M2 12 H36 M26 3 L37 12 L26 21" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span> 2026</div><div class="tw"><div class="tbar"></div><h1>Physics-Based<br>Humanoid Animation</h1><div class="tsub">From <b>one backflip</b> in simulation<br>to a <b>foundation model</b> on a real robot</div><div class="aff"><b>Jingbo Wang</b> &nbsp;·&nbsp; NVIDIA GEAR Lab</div></div>
+<video class="bgv" data-poster="assets/poster/maskedmimic_hero_castle.jpg" data-src="assets/video/maskedmimic_hero_castle.mp4" style="transform:translateX(540px);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 340px);mask-image:linear-gradient(90deg,transparent 0,#000 340px)"></video><div class="shade"></div><div class="venue">2016 <span><svg viewBox="0 0 40 24" style="display:inline-block;width:32px;height:19px;vertical-align:-1px;margin:0 4px;overflow:visible"><path d="M2 12 H36 M26 3 L37 12 L26 21" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span> 2026</div><div class="tw"><div class="tbar"></div><h1>Physics-Based<br>Humanoid Animation</h1><div class="tsub">From <b>one backflip</b> in simulation<br>to a <b>foundation model</b> on a real robot</div><div class="aff"><b>Jingbo Wang</b> &nbsp;·&nbsp; NVIDIA GEAR Lab</div></div>
 
 <aside class="notes"><p class="nar" data-k="0">Hello everyone, I'm Jingbo Wang, from NVIDIA GEAR Lab. This is one story, not a survey: ten years of physics-based characters, where each paper answers a question that the one before left open.</p><div class="nold"><p class="nh2">Details · not read aloud</p><p>开场。这次不是罗列文献，而是讲一条线：过去十年，物理仿真的人形角色控制是怎么从“一条 clip 一个 policy”走到“一个 policy 驱动真机”的。</p><p>选文章的标准：它解决了前一篇留下的问题，并且留下了下一篇的题目。</p></div></aside>
 </section>
+<script id="deck-start">
+(() => {
+  if (location.search || (location.hash && location.hash !== '#1')) return;
+  const deck = document.querySelector('.deck');
+  const title = deck.querySelector('.slide');
+  const video = title.querySelector('video[data-poster]');
+  if (video) video.poster = video.dataset.poster;
+  document.documentElement.classList.add('mode-main');
+  const scale = Math.min(innerWidth / 1920, (innerHeight - 64) / 1080);
+  deck.style.transform = 'translate(-50%, -50%) scale(' + scale + ')';
+  title.classList.add('active');
+})();
+</script>
 
 <!-- 02 · Same recipe, seven years apart -->
 <section class="slide s-hook" data-title="Same recipe, seven years apart">
@@ -2147,7 +2168,7 @@ html:not(.deck-overview):not(.mode-print) .slide.k-closd.active .dgx .dn.fx:not(
 
 <!-- 26 · DeepMimic -->
 <section class="slide s-p k-deepmimic" data-title="DeepMimic">
-<div class="badge">SIGGRAPH 2018</div><header class="hd"><div class="kicker">Motion imitation</div><h2>DeepMimic</h2><div class="sub">Give RL a <b>motion-capture clip</b> to imitate — and the motion finally looks human.</div></header><div class="vc eqsz" style="left:90px;top:250px;width:417px;height:362.609px"><video style="object-position:50% 80%" data-src="assets/video/deepmimic_gail_crop.mp4"></video></div><div class="dm-cl " style="left:90px;top:621.609px;width:417px"><b>Before</b> · deep RL, even with mocap (GAIL, Merel et al. 2017)</div><div class="vc eqsz" style="left:531px;top:250px;width:417px;height:362.609px"><video data-src="assets/video/deepmimicx_noref_run.mp4"></video></div><div class="dm-cl " style="left:531px;top:621.609px;width:417px"><b>No reference clip</b> · DeepMimic’s humanoid develops a peculiar gait</div><div class="swap dm-sw" style="left:972px;top:250px;width:417px;height:438.609px"><div class="lay"><div class="dm-ph" style="left:0;top:0;width:417px;height:362.609px">the same body,<br>with one mocap clip to imitate?</div></div><div class="lay fx fade" data-step="1"><div class="vc eqsz" style="left:0px;top:0px;width:417px;height:362.609px"><video data-src="assets/video/deepmimic_run.mp4"></video></div><div class="dm-cl " style="left:0px;top:371.609px;width:417px"><b class="g">DeepMimic</b> · one mocap clip to imitate: a human-looking run</div></div></div><div class="swap dm-sw" style="left:1413px;top:250px;width:417px;height:438.609px"><div class="lay"><div class="dm-ph" style="left:0;top:0;width:417px;height:362.609px">a stunt,<br>and a target to hit?</div></div><div class="lay fx fade" data-step="2"><div class="vc eqsz" style="left:0px;top:0px;width:417px;height:362.609px"><video data-src="assets/video/deepmimic_strike.mp4"></video></div><div class="dm-cl " style="left:0px;top:371.609px;width:417px"><b class="g">DeepMimic</b> · clip + task reward: the spin-kick hits the target</div></div></div><div class="swap " style="left:90px;top:700.609px;width:1740px;height:209.52px"><div class="lay"><div class="dm-say big"><span>Deep RL can make a simulated humanoid get somewhere. <b>It does not make it move like a person.</b></span></div></div><div class="lay fx fade" data-step="1"><div class="vc white" style="left:0px;top:0px;width:1740px;height:209.52px"><img src="assets/img/deepmimic_teaser.png" alt=""></div></div></div><div class="fx fade" data-step="1"><div class="vcap" style="left:90px;top:916.1px;width:1740px">Paper teaser · the humanoid’s cartwheel, a simulated Atlas robot’s spin-kick</div></div><div class="src"><b>Peng, Abbeel, Levine, van de Panne.</b> DeepMimic: Example-Guided Deep Reinforcement Learning of Physics-Based Character Skills. ACM TOG (SIGGRAPH) 2018 · clips: BAIR blog, authors’ video</div>
+<div class="badge">SIGGRAPH 2018</div><header class="hd"><div class="kicker">Motion imitation</div><h2>DeepMimic</h2><div class="sub">Give RL a <b>motion-capture clip</b> to imitate — and the motion finally looks human.</div></header><div class="vc eqsz" style="left:90px;top:250px;width:417px;height:362.609px"><video style="object-position:50% 80%" data-src="assets/video/deepmimic_gail_crop.mp4"></video></div><div class="dm-cl " style="left:90px;top:621.609px;width:417px"><b>Before</b> · deep RL, even with mocap (GAIL, Merel et al. 2017)</div><div class="vc eqsz" style="left:531px;top:250px;width:417px;height:362.609px"><video data-src="assets/video/deepmimicx_noref_run.mp4"></video></div><div class="dm-cl " style="left:531px;top:621.609px;width:417px"><b>No reference clip</b> · DeepMimic’s humanoid develops a peculiar gait</div><div class="swap dm-sw" style="left:972px;top:250px;width:417px;height:438.609px"><div class="lay"><div class="dm-ph" style="left:0;top:0;width:417px;height:362.609px">the same body,<br>with one mocap clip to imitate?</div></div><div class="lay fx fade" data-step="1"><div class="vc eqsz" style="left:0px;top:0px;width:417px;height:362.609px"><video data-src="assets/video/deepmimic_run.mp4"></video></div><div class="dm-cl " style="left:0px;top:371.609px;width:417px"><b class="g">DeepMimic</b> · one mocap clip to imitate: a human-looking run</div></div></div><div class="swap dm-sw" style="left:1413px;top:250px;width:417px;height:438.609px"><div class="lay"><div class="dm-ph" style="left:0;top:0;width:417px;height:362.609px">a stunt,<br>and a target to hit?</div></div><div class="lay fx fade" data-step="2"><div class="vc eqsz" style="left:0px;top:0px;width:417px;height:362.609px"><video data-src="assets/video/deepmimic_strike.mp4"></video></div><div class="dm-cl " style="left:0px;top:371.609px;width:417px"><b class="g">DeepMimic</b> · clip + task reward: the spin-kick hits the target</div></div></div><div class="swap " style="left:90px;top:700.609px;width:1740px;height:209.52px"><div class="lay"><div class="dm-say big"><span>Deep RL can make a simulated humanoid get somewhere. <b>It does not make it move like a person.</b></span></div></div><div class="lay fx fade" data-step="1"><div class="vc white" style="left:0px;top:0px;width:1740px;height:209.52px"><img data-src="assets/img/deepmimic_teaser.png" alt=""></div></div></div><div class="fx fade" data-step="1"><div class="vcap" style="left:90px;top:916.1px;width:1740px">Paper teaser · the humanoid’s cartwheel, a simulated Atlas robot’s spin-kick</div></div><div class="src"><b>Peng, Abbeel, Levine, van de Panne.</b> DeepMimic: Example-Guided Deep Reinforcement Learning of Physics-Based Character Skills. ACM TOG (SIGGRAPH) 2018 · clips: BAIR blog, authors’ video</div>
 <div class="trk"><span class="done">Basics</span><span class="cur">Imitate</span><span class="">Priors</span><span class="">Models</span><span class="">Scale</span><span class="">Interact</span><span class="">Reality</span></div><div class="num">26</div>
 <aside class="notes"><p class="nar" data-k="0"><b>Start</b>Two more clips, same problem. The left one even uses mocap; the other has no reference. Neither moves like a person.</p><p class="nar" data-k="1"><b>Click 1</b>DeepMimic gives the same body one mocap clip to imitate, and it runs like a person. Below: a cartwheel, and a spin-kick on a simulated Atlas.</p><p class="nar" data-k="2"><b>Click 2</b>Add a task on top: the kick must also hit a target. Imitation plus task will come back.</p><p class="nas">Note (not read aloud): If asked: GAIL uses mocap only through a learned discriminator reward; DeepMimic tracks the clip frame by frame.</p><div class="nold"><p class="nh2">Details · not read aloud</p><p>初始：左边两段是“之前”。第一段是 Merel et al. 2017：deep RL 用 GAIL 模仿 mocap（reward 由判别器学出来），动作仍然不像人。第二段是 DeepMimic 自己的仿真里、不给参考动作训出来的跑步，论文视频的原话是“develops a peculiar gait”。下面这句话就是这一章的问题：RL 能让人形到达目标，但不能让它动得像人。</p><p>点 1：DeepMimic 的回答：给 RL 一条 mocap clip，让它去模仿。第三段是同一个角色，这次跑得像人了。下面换成论文的 teaser：同一个方法，人形做侧手翻，Atlas 机器人做回旋踢。</p><p>点 2：模仿之外还能再加一个任务：回旋踢要踢中随机放置的目标（踢中后球变绿）。“模仿 + 任务”这个结构后面会反复出现。</p></div></aside>
 </section>
@@ -3042,122 +3063,5 @@ html:not(.deck-overview):not(.mode-print) .slide.k-closd.active .dgx .dn.fx:not(
 </section>
 
 </div>
-<script defer src="assets/lecture.871696871d4f.js"></script>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 </body>
 </html>
