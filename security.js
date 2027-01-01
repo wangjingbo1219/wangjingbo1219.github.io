@@ -9,6 +9,7 @@
     'github.com',
     'scalebfm.github.io',
     'atlas-humanoid.github.io',
+    'wbc-agent.github.io',
     'zzk273.github.io',
     'www.cctv.com',
     'news.cgtn.com',
