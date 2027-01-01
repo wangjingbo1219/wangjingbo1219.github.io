@@ -6,23 +6,13 @@
     'www.linkedin.com',
     'scholar.google.com',
     'arxiv.org',
-    'bfm4humanoid.github.io',
-    'taohuang13.github.io',
     'github.com',
-    'yinkangning0124.github.io',
-    'zhutengjie.github.io',
-    'wyhuai.github.io',
+    'scalebfm.github.io',
+    'atlas-humanoid.github.io',
     'zzk273.github.io',
-    'mmlab.hk',
-    'humanoid-goalkeeper.github.io',
-    'gallantloco.github.io',
-    'physhsi.github.io',
-    'liangpan99.github.io',
-    'vankouf.github.io',
-    'dl.acm.org',
-    'yi-shi94.github.io',
-    'gao-jiawei.com',
-    'xizaoqu.github.io'
+    'www.cctv.com',
+    'news.cgtn.com',
+    'nvlabs.github.io'
   ]);
 
   const isSafeUrl = (href) => {
