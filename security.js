@@ -11,6 +11,7 @@
     'atlas-humanoid.github.io',
     'wbc-agent.github.io',
     'zzk273.github.io',
+    'pku-epic.github.io',
     'www.cctv.com',
     'news.cgtn.com',
     'nvlabs.github.io'

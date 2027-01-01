@@ -81,6 +81,20 @@ main > section, .background { border-top: 1px solid var(--rule); padding: clamp(
 article { display: flex; flex-direction: column; }
 article p, #phd p { margin: .75rem 0 1.1rem; font-size: .96rem; }
 article .links { margin-top: auto; }
+.paper-award {
+  display: flex;
+  align-items: baseline;
+  gap: .5rem;
+  margin: -.25rem 0 1.1rem;
+  color: var(--accent);
+  font-size: .86rem;
+  font-weight: 560;
+  line-height: 1.45;
+  text-wrap: balance;
+  text-decoration: none;
+}
+.paper-award svg { flex: none; align-self: flex-start; }
+.paper-award:hover { text-decoration: underline; }
 .cover { display: block; }
 .cover img {
   display: block;
